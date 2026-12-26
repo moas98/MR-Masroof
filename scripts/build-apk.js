@@ -12,6 +12,23 @@ const run = (cmd, cwd = root) =>
 // Creates the Android project with the app name and logo from app.json
 run('npx expo prebuild --platform android --clean');
 
+const sdkCandidates = [
+  process.env.ANDROID_HOME,
+  process.env.ANDROID_SDK_ROOT,
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Android', 'Sdk'),
+  process.platform === 'win32' ? 'C:\\Android\\Sdk' : null,
+].filter(Boolean);
+const sdk = sdkCandidates.find((candidate) => fs.existsSync(candidate));
+if (!sdk) {
+  throw new Error('Android SDK not found. Set ANDROID_HOME or ANDROID_SDK_ROOT.');
+}
+fs.writeFileSync(
+  path.join(android, 'local.properties'),
+  `sdk.dir=${sdk.replace(/\\/g, '\\\\')}\n`,
+);
+process.env.ANDROID_HOME = sdk;
+process.env.ANDROID_SDK_ROOT = sdk;
+
 if (type === 'debug') {
   // Put the JavaScript inside the APK so it runs without the dev server
   const file = path.join(android, 'app', 'build.gradle');
