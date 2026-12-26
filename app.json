@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "MR Masroof",
+    "slug": "mr-masroof",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.mohammedrasool.mrmasroof"
+    },
+    "android": {
+      "package": "com.mohammedrasool.mrmasroof",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#0E5A52"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive.png",
+          "backgroundColor": "#0E5A52",
+          "imageWidth": 220
+        }
+      ],
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "MR Masroof uses Face ID to protect your data"
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

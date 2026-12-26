@@ -1,0 +1,36 @@
+{
+  "name": "mr-masroof",
+  "version": "1.0.0",
+  "main": "index.ts",
+  "private": true,
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "export:apk": "npx eas-cli build -p android --profile preview",
+    "export-apk": "npm run export:apk",
+    "export:apk:local": "npx eas-cli build -p android --profile preview --local",
+    "build:apk": "node scripts/build-apk.js debug",
+    "build:apk:release": "node scripts/build-apk.js release"
+  },
+  "dependencies": {
+    "@expo-google-fonts/cairo": "^0.4.2",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "^58.1.5",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-local-authentication": "~58.0.3",
+    "expo-splash-screen": "~58.0.16",
+    "expo-status-bar": "~58.0.6",
+    "i18next": "^27.2.17",
+    "react": "19.3.0",
+    "react-i18next": "^18.0.5",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
