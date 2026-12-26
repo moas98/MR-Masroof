@@ -13,7 +13,7 @@
       "package": "com.mohammedrasool.mrmasroof",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
-        "backgroundColor": "#0E5A52"
+        "backgroundColor": "#6C4CF1"
       }
     },
     "plugins": [
@@ -22,7 +22,7 @@
         "expo-splash-screen",
         {
           "image": "./assets/adaptive.png",
-          "backgroundColor": "#0E5A52",
+          "backgroundColor": "#6C4CF1",
           "imageWidth": 220
         }
       ],
@@ -32,7 +32,8 @@
           "faceIDPermission": "MR Masroof uses Face ID to protect your data"
         }
       ],
-      "expo-status-bar"
+      "expo-status-bar",
+      "expo-sharing"
     ]
   }
 }
