@@ -5,7 +5,7 @@ import * as Sharing from 'expo-sharing';
 import {useTranslation} from 'react-i18next';
 import {useStore,value,ICON,Tx} from './store';
 import {money} from './kit';
-import {buckets,months,ideas} from './analytics';
+import {buckets,months,ideas} from './analyticsData';
 import {Donut,Area,Bars,Gauge} from './charts';
 import {space,radius,palette,good,warn,bad} from './theme';
 import {UI} from '../App';

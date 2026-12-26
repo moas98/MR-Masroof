@@ -1,5 +1,5 @@
 import {useEffect,useState,ReactNode} from 'react';
-import {View,Text,Pressable,ScrollView,TextInput,Alert,Share,Switch,I18nManager,KeyboardAvoidingView,useColorScheme} from 'react-native';
+import {View,Text,Pressable,ScrollView,TextInput,Alert,Share,Switch,Linking,I18nManager,KeyboardAvoidingView,useColorScheme} from 'react-native';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
 import {useFonts,Cairo_400Regular,Cairo_700Bold} from '@expo-google-fonts/cairo';
 import * as Auth from 'expo-local-authentication';import {StatusBar} from 'expo-status-bar';
@@ -10,6 +10,8 @@ import TabBar from './src/TabBar';import {toNum} from './src/kit';
 import MoneyInput from './src/MoneyInput';
 import Notifier from './src/notify';
 import AddSheet from './src/AddSheet';
+
+const PRIVACY_POLICY_URL='https://privacy.mohammedalsaigh.dev/';
 
 function Chip({label,on,press}:{label:string;on?:boolean;press:()=>void}){const {c,text}=useUI(); return <Pressable accessibilityRole="button" onPress={press} style={({pressed})=>({paddingHorizontal:14,paddingVertical:8,borderRadius:12,borderWidth:1,borderColor:on?'#3B5BDB':c.line,backgroundColor:on?'#3B5BDB':'transparent',opacity:pressed?.6:1})}>
    <Text style={[text,{color:on?'#fff':c.ink}]}>{label}</Text></Pressable>}
@@ -37,6 +39,7 @@ export default function App(){
  const [tab,setTab]=useState<'home'|'stats'|'ideas'|'settings'>('home');const [adding,setAdding]=useState(false);
  const [q,setQ]=useState('');const [backup,setBackup]=useState('');
  const unlock=async()=>{if((await Auth.authenticateAsync({promptMessage:t('unlock')})).success)setLocked(false)};
+ const openPrivacy=async()=>{try{await Linking.openURL(PRIVACY_POLICY_URL)}catch{Alert.alert(t('privacyOpenError'))}};
  useEffect(()=>{const off=useStore.persist.onFinishHydration(()=>setReady(true));setReady(useStore.persist.hasHydrated());
   fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json()).then(d=>d.result==='success'&&useStore.getState().set({rates:d.rates})).catch(()=>{});return off},[]);
  useEffect(()=>{i18n.changeLanguage(s.lang)},[s.lang]);
@@ -73,7 +76,8 @@ export default function App(){
      <View style={[row,{flexWrap:'wrap'}]}><Chip label={t('csv')} press={()=>Share.share({message:['date,type,amount,currency,category,note',...s.tx.map(x=>[new Date(x.date).toISOString(),x.type,x.amount,x.cur,x.cat,`"${x.note.replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`].join(','))].join('\n')})}/>
       <Chip label={t('backup')} press={()=>Share.share({message:JSON.stringify({tx:s.tx,base:s.base,budget:s.budget,hourly:s.hourly,saved:s.saved,wishes:s.wishes,bills:s.bills})})}/></View>
      <TextInput value={backup} onChangeText={setBackup} placeholder={t('paste')} placeholderTextColor={c.mute} multiline style={[text,{maxHeight:80}]}/>
-     <Chip label={t('restore')} press={restore}/></Card>
+     <Chip label={t('restore')} press={restore}/>
+     <Chip label={t('privacyPolicy')} press={()=>{void openPrivacy()}}/></Card>
    </>}
   </Animated.View></ScrollView></KeyboardAvoidingView>
   <TabBar ui={ui} tab={tab} onTab={setTab} onAdd={()=>setAdding(true)}/>

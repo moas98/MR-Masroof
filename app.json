@@ -11,6 +11,7 @@
     },
     "android": {
       "package": "com.mohammedrasool.mrmasroof",
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#1E2A4A"

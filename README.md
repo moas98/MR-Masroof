@@ -13,6 +13,14 @@ Needs JDK 17 and Android Studio (SDK), with `ANDROID_HOME` set.
 
 Files are saved in `dist/`. الملفات تُحفظ في مجلد `dist`.
 
+### Google Play Store / متجر Google Play
+Build a store-ready Android App Bundle (AAB) with:
+```
+npx eas-cli build --platform android --profile production
+```
+Download the AAB from the EAS build link, then upload it in the app's Google Play Console release. The `production` EAS profile is configured for store bundles; `preview` remains an internal APK.
+Privacy policy: https://privacy.mohammedalsaigh.dev/ (see [README-privacy-policy.md](./README-privacy-policy.md)).
+
 ### Sign with your own key (PowerShell)
 ```
 keytool -genkeypair -v -keystore mr-release.keystore -alias mr -keyalg RSA -keysize 2048 -validity 10000
