@@ -7,15 +7,16 @@ import {useTranslation} from 'react-i18next';import i18n from './src/i18n';
 import {useStore,convert,value,CUR,ICON,Tx} from './src/store';import Analytics from './src/Analytics';import Home from './src/Home';import Ideas from './src/Ideas';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';import Animated,{FadeInDown} from 'react-native-reanimated';
 import TabBar from './src/TabBar';import {toNum} from './src/kit';
+import MoneyInput from './src/MoneyInput';
 import AddSheet from './src/AddSheet';
 
-function Chip({label,on,press}:{label:string;on?:boolean;press:()=>void}){const {c,text}=useUI(); return <Pressable accessibilityRole="button" onPress={press} style={({pressed})=>({paddingHorizontal:14,paddingVertical:8,borderRadius:99,borderWidth:1,borderColor:on?'#6C4CF1':c.line,backgroundColor:on?'#6C4CF1':'transparent',opacity:pressed?.6:1})}>
+function Chip({label,on,press}:{label:string;on?:boolean;press:()=>void}){const {c,text}=useUI(); return <Pressable accessibilityRole="button" onPress={press} style={({pressed})=>({paddingHorizontal:14,paddingVertical:8,borderRadius:12,borderWidth:1,borderColor:on?'#3B5BDB':c.line,backgroundColor:on?'#3B5BDB':'transparent',opacity:pressed?.6:1})}>
    <Text style={[text,{color:on?'#fff':c.ink}]}>{label}</Text></Pressable>}
 function useUI(){
  const {theme,lang}=useStore();const sys=useColorScheme();
  const mode=theme==='system'?(sys==='dark'?'dark':'light'):theme;
- const c=mode==='light'?{bg:'#F6F4FF',card:'#FFFFFF',ink:'#1D1740',mute:'#77719A',line:'#E6E1FA'}
-  :{bg:mode==='oled'?'#000000':'#110D24',card:mode==='oled'?'#0D0A1A':'#1C1638',ink:'#F4F2FF',mute:'#A59FC9',line:'#322A5C'};
+ const c=mode==='light'?{bg:'#F5F6F8',card:'#FFFFFF',ink:'#14171F',mute:'#6B7280',line:'#E6E8EC'}
+  :{bg:mode==='oled'?'#000000':'#0F1115',card:mode==='oled'?'#0C0E11':'#181B21',ink:'#ECEEF2',mute:'#9AA1AD',line:'#272B34'};
  const flip=(lang==='ar')!==I18nManager.isRTL;
  const row={flexDirection:flip?'row-reverse':'row',gap:8,alignItems:'center'} as const;
  const text={fontFamily:'Cairo_400Regular',color:c.ink,textAlign:flip?'right':'left'} as const;
@@ -25,7 +26,7 @@ function useUI(){
 export type UI=ReturnType<typeof useUI>;
 
 function Card({children}:{children:ReactNode}){const {c}=useUI();
- return <View style={{backgroundColor:c.card,borderRadius:22,padding:16,gap:8}}>{children}</View>}
+ return <View style={{backgroundColor:c.card,borderRadius:16,padding:16,gap:8,borderWidth:1,borderColor:c.line}}>{children}</View>}
 
 export default function App(){
  const [fonts]=useFonts({Cairo_400Regular,Cairo_700Bold});
@@ -63,8 +64,8 @@ export default function App(){
     <Card><Text style={text}>{t('lang')}</Text><View style={row}><Chip label="العربية" on={s.lang==='ar'} press={()=>s.set({lang:'ar'})}/><Chip label="English" on={s.lang==='en'} press={()=>s.set({lang:'en'})}/></View>
      <Text style={text}>{t('theme')}</Text><View style={row}>{(['system','light','dark','oled'] as const).map(k=><Chip key={k} label={t(k)} on={s.theme===k} press={()=>s.set({theme:k})}/>)}</View></Card>
     <Card><Text style={text}>{t('base')}</Text><View style={[row,{flexWrap:'wrap'}]}>{CUR.map(k=><Chip key={k} label={k} on={s.base===k} press={()=>s.set({base:k,budget:s.budget?Math.round(convert(s.budget,s.base,k,s.rates)):0})}/>)}</View>
-     <Text style={text}>{t('budget')} ({s.base})</Text>
-     <TextInput key={s.base} defaultValue={s.budget?String(s.budget):''} keyboardType="decimal-pad" onChangeText={v=>s.set({budget:toNum(v)})} style={ui.field}/>
+     <Text style={text}>{t('budget')}</Text>
+     <MoneyInput key={s.base} ui={ui} cur={s.base} initial={s.budget?String(s.budget):''} onChange={v=>s.set({budget:toNum(v)})}/>
      <Text style={[text,{color:c.mute,fontSize:11}]}>Rates: exchangerate-api.com</Text></Card>
     <Card><View style={[row,{justifyContent:'space-between'}]}><Text style={text}>{t('lock')}</Text>
       <Switch value={s.lock} onValueChange={async v=>{if((await Auth.authenticateAsync()).success)s.set({lock:v})}}/></View>
