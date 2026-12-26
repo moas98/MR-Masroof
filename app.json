@@ -14,7 +14,11 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
         "backgroundColor": "#1E2A4A"
-      }
+      },
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "plugins": [
       "expo-font",
@@ -35,6 +39,12 @@
       "expo-status-bar",
       "expo-sharing",
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "71e44905-82b7-4b0c-9235-482d62d9d17e"
+      }
+    },
+    "owner": "moar98"
   }
 }
