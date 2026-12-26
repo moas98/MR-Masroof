@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {View,Text,TextInput} from 'react-native';
 import {useStore,value} from './store';
+import Bills from './Bills';
 import MoneyInput from './MoneyInput';
 import {Card,Press,money,toNum} from './kit';
 import type {UI} from '../App';
@@ -17,6 +18,7 @@ export default function Ideas({ui}:{ui:UI}){
  const input=ui.field;
  const drop=(id:string)=>wishes.filter(w=>w.id!==id);
  return <>
+  <Bills ui={ui}/>
   <Card ui={ui}><Text style={text}>{L('قاعدة 48 ساعة: فكّر قبل ما تشتري','48-hour rule: wait before you buy')}</Text>
    <Text style={[text,{color:'#2E9E6B'}]}>{L('وفّرت','Saved')}: {money(saved*rates[base],base)}</Text>
    <TextInput value={name} onChangeText={setName} placeholder={L('شنو تريد تشتري؟','What do you want?')} placeholderTextColor={c.mute} style={input}/>

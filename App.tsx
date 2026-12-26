@@ -8,6 +8,7 @@ import {useStore,convert,value,CUR,ICON,Tx} from './src/store';import Analytics 
 import {GestureHandlerRootView} from 'react-native-gesture-handler';import Animated,{FadeInDown} from 'react-native-reanimated';
 import TabBar from './src/TabBar';import {toNum} from './src/kit';
 import MoneyInput from './src/MoneyInput';
+import Notifier from './src/notify';
 import AddSheet from './src/AddSheet';
 
 function Chip({label,on,press}:{label:string;on?:boolean;press:()=>void}){const {c,text}=useUI(); return <Pressable accessibilityRole="button" onPress={press} style={({pressed})=>({paddingHorizontal:14,paddingVertical:8,borderRadius:12,borderWidth:1,borderColor:on?'#3B5BDB':c.line,backgroundColor:on?'#3B5BDB':'transparent',opacity:pressed?.6:1})}>
@@ -54,10 +55,10 @@ export default function App(){
  const cats=Object.entries(month.filter(x=>x.type==='expense').reduce<Record<string,number>>((a,x)=>({...a,[x.cat]:(a[x.cat]??0)+val(x)}),{})).sort((a,b)=>b[1]-a[1]);
  const restore=()=>{try{const d=JSON.parse(backup);
   if(!Array.isArray(d.tx)||!d.tx.every((x:Tx)=>x.id&&x.amount>0&&s.rates[x.cur]&&(x.type==='income'||x.type==='expense')))throw 0;
-  s.set({hourly:Number(d.hourly)||0,saved:Number(d.saved)||0,wishes:Array.isArray(d.wishes)?d.wishes:[],tx:d.tx,budget:Number(d.budget)||0,base:s.rates[d.base]?d.base:s.base});setBackup('')}catch{Alert.alert(t('bad'))}};
+  s.set({bills:Array.isArray(d.bills)?d.bills:[],hourly:Number(d.hourly)||0,saved:Number(d.saved)||0,wishes:Array.isArray(d.wishes)?d.wishes:[],tx:d.tx,budget:Number(d.budget)||0,base:s.rates[d.base]?d.base:s.base});setBackup('')}catch{Alert.alert(t('bad'))}};
 
  return <GestureHandlerRootView style={{flex:1}}><SafeAreaProvider><SafeAreaView style={{flex:1,backgroundColor:c.bg}}>
-  <StatusBar style={ui.mode==='light'?'dark':'light'}/>
+  <StatusBar style={ui.mode==='light'?'dark':'light'}/><Notifier/>
   <KeyboardAvoidingView style={{flex:1}} behavior="padding"><ScrollView contentContainerStyle={{padding:16,gap:12}} keyboardShouldPersistTaps="handled">
    <Text style={[text,{fontSize:22}]}>MR Masroof</Text>
    <Animated.View key={tab} entering={FadeInDown.duration(300)} style={{gap:12}}>{tab==='stats'?<Analytics ui={ui}/>:tab==='home'?<Home ui={ui}/>:tab==='ideas'?<Ideas ui={ui}/>:<>
@@ -70,7 +71,7 @@ export default function App(){
     <Card><View style={[row,{justifyContent:'space-between'}]}><Text style={text}>{t('lock')}</Text>
       <Switch value={s.lock} onValueChange={async v=>{if((await Auth.authenticateAsync()).success)s.set({lock:v})}}/></View>
      <View style={[row,{flexWrap:'wrap'}]}><Chip label={t('csv')} press={()=>Share.share({message:['date,type,amount,currency,category,note',...s.tx.map(x=>[new Date(x.date).toISOString(),x.type,x.amount,x.cur,x.cat,`"${x.note.replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')}"`].join(','))].join('\n')})}/>
-      <Chip label={t('backup')} press={()=>Share.share({message:JSON.stringify({tx:s.tx,base:s.base,budget:s.budget,hourly:s.hourly,saved:s.saved,wishes:s.wishes})})}/></View>
+      <Chip label={t('backup')} press={()=>Share.share({message:JSON.stringify({tx:s.tx,base:s.base,budget:s.budget,hourly:s.hourly,saved:s.saved,wishes:s.wishes,bills:s.bills})})}/></View>
      <TextInput value={backup} onChangeText={setBackup} placeholder={t('paste')} placeholderTextColor={c.mute} multiline style={[text,{maxHeight:80}]}/>
      <Chip label={t('restore')} press={restore}/></Card>
    </>}

@@ -1,10 +1,11 @@
 import {useEffect,useState} from 'react';
-import {View,Text,TextInput} from 'react-native';
+import {View,Text,TextInput,StyleSheet} from 'react-native';
 import Animated,{FadeInDown,FadeOutDown,FadeOut,LinearTransition} from 'react-native-reanimated';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import Svg,{Defs,LinearGradient,Stop,Rect,Circle} from 'react-native-svg';
 import * as Haptics from 'expo-haptics';
 import {Eye,EyeOff,Wallet,Trash2} from 'lucide-react-native';
+import {monthKey} from './notify';
 import CatIcon from './CatIcon';
 import {useTranslation} from 'react-i18next';
 import {useStore,value,ICON,Tx} from './store';
@@ -14,7 +15,7 @@ import type {UI} from '../App';
 
 export default function Home({ui}:{ui:UI}){
  const {c,row,text}=ui;const {t}=useTranslation();
- const {tx,base,rates,budget,lang,hide,hourly,set}=useStore();
+ const {tx,base,rates,budget,lang,hide,hourly,bills,set}=useStore();
  const L=(a:string,e:string)=>lang==='ar'?a:e;
  const [q,setQ]=useState('');const [gone,setGone]=useState<Tx>();const [edit,setEdit]=useState<Tx>();
  useEffect(()=>{if(!gone)return;const id=setTimeout(()=>setGone(undefined),4000);return()=>clearTimeout(id)},[gone]);
@@ -23,7 +24,8 @@ export default function Home({ui}:{ui:UI}){
  const sum=(l:Tx[],k:Tx['type'])=>l.filter(x=>x.type===k).reduce((a,x)=>a+value(x,base,rates),0);
  const balance=sum(tx,'income')-sum(tx,'expense'),spent=sum(month,'expense');
  const days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate()-now.getDate()+1;
- const big=useCount(budget?Math.max(0,budget-spent)/days:balance);
+ const due=bills.filter(b=>b.paid!==monthKey()).reduce((a,b)=>a+b.usd*rates[base],0);
+ const big=useCount(budget?Math.max(0,budget-spent-due)/days:balance);
  const step=base==='IQD'?1000:1;
  const piggy=month.filter(x=>x.type==='expense').reduce((a,x)=>{const v=value(x,base,rates);return a+Math.ceil(v/step-1e-9)*step-v},0);
  const show=(n:number)=>hide?'••••':money(n,base);
@@ -34,14 +36,17 @@ export default function Home({ui}:{ui:UI}){
  const remove=(x:Tx)=>{setGone(x);set({tx:useStore.getState().tx.filter(y=>y.id!==x.id)});Haptics.impactAsync()};
  const white={...text,color:'#fff'};
  return <>
-  <View style={{borderRadius:20,overflow:'hidden',padding:22,gap:4}}>
-   <Svg style={{position:'absolute',top:0,left:0}} width="100%" height="200%"><Defs><LinearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+  <View style={{borderRadius:20,overflow:'hidden',backgroundColor:'#1E2A4A'}}>
+   <Svg style={StyleSheet.absoluteFill} width="100%" height="100%"><Defs><LinearGradient id="g" x1="0" y1="0" x2="1" y2="1">
     <Stop offset="0" stopColor="#1E2A4A"/><Stop offset="1" stopColor="#2C3E73"/></LinearGradient></Defs><Rect width="100%" height="100%" fill="url(#g)"/></Svg>
+   <View style={{padding:22,gap:4}}>
    <View style={[row,{justifyContent:'space-between'}]}><Text style={[white,{opacity:.8}]}>{budget?L('تگدر تصرف اليوم','Safe to spend today'):t('balance')}</Text>
     <Press label={L('إخفاء المبالغ','Hide amounts')} onPress={()=>set({hide:!hide})}>{hide?<EyeOff color="#fff" size={20}/>:<Eye color="#fff" size={20}/>}</Press></View>
    <Text adjustsFontSizeToFit numberOfLines={1} style={[white,{fontFamily:'Cairo_700Bold',fontSize:38}]}>{show(big)}</Text>
    <Text style={[white,{opacity:.8}]}>{t('balance')}: {show(balance)}</Text>
    <Text style={[white,{opacity:.8}]}>{t('expense')}: {show(spent)}</Text>
+   {due>0&&<Text style={[white,{opacity:.8}]}>{L('محجوز للالتزامات','Reserved for bills')}: {show(due)}</Text>}
+   </View>
   </View>
   <Card ui={ui} i={1}>
    <TextInput value={q} onChangeText={setQ} onSubmitEditing={add} placeholder={L('اكتب بسرعة: غدا 5 آلاف','Type fast: lunch 5000')} placeholderTextColor={c.mute} style={text}/>

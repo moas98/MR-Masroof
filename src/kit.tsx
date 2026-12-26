@@ -20,7 +20,7 @@ export function useCount(to:number){
 }
 const SYM:Record<string,[string,string]>={IQD:['د.ع','IQD'],USD:['$','$'],EUR:['€','€'],GBP:['£','£'],SAR:['ر.س','SAR'],AED:['د.إ','AED'],TRY:['₺','₺'],JOD:['د.أ','JOD'],KWD:['د.ك','KWD']};
 export const symbol=(cur:string)=>SYM[cur]?.[useStore.getState().lang==='ar'?0:1]??cur;
-export const money=(n:number,cur:string,sign='')=>`\u2066${sign}${n.toLocaleString('en-US',{maximumFractionDigits:cur==='IQD'?0:cur==='KWD'||cur==='JOD'?3:2})}\u2069 ${symbol(cur)}`;
+export const money=(n:number,cur:string,sign='')=>`\u2066\u200E${sign}${n.toLocaleString('en-US',{maximumFractionDigits:cur==='IQD'?0:cur==='KWD'||cur==='JOD'?3:2})}\u2069 ${symbol(cur)}`;
 export function parse(s:string){
  const q=s.replace(/[٠-٩]/g,d=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))).replace(/,/g,'');
  const m=q.match(/(\d+(?:\.\d+)?)\s*(ألف|الف|آلاف|الاف|k\b)?/i);if(!m)return;
