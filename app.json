@@ -39,7 +39,34 @@
       ],
       "expo-status-bar",
       "expo-sharing",
-      "expo-notifications"
+      "expo-notifications",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "MR Masroof uses the microphone to add expenses by voice.",
+          "speechRecognitionPermission": "MR Masroof turns your speech into an expense entry.",
+          "androidSpeechServicePackages": [
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "MR Masroof uses the camera to read receipts.",
+          "photosPermission": "MR Masroof reads the receipt photo you choose.",
+          "microphonePermission": "MR Masroof uses the microphone to add expenses by voice."
+        }
+      ],
+      [
+        "react-native-glyph-ocr",
+        {
+          "embedPacks": [
+            "arabic"
+          ],
+          "paddleOnIos": true
+        }
+      ]
     ],
     "extra": {
       "eas": {

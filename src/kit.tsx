@@ -1,22 +1,15 @@
-import {useEffect,useRef,useState,ReactNode} from 'react';
+import {ReactNode} from 'react';
 import {Pressable,Text} from 'react-native';
-import Animated,{FadeInDown,LinearTransition,useAnimatedStyle,useSharedValue,withSpring} from 'react-native-reanimated';
+import Animated,{useAnimatedStyle,useSharedValue,withSpring} from 'react-native-reanimated';
 import {useStore} from './store';
 import type {UI} from '../App';
 export function Card({ui,i=0,children}:{ui:UI;i?:number;children:ReactNode}){
- return <Animated.View entering={FadeInDown.delay(i*60).springify().damping(18)} layout={LinearTransition.springify()}
-  style={{backgroundColor:ui.c.card,borderRadius:16,padding:16,gap:8,borderWidth:1,borderColor:ui.c.line}}>{children}</Animated.View>
+ return <Animated.View
+  style={{backgroundColor:ui.c.card,borderRadius:20,padding:14,gap:8,borderWidth:1,borderColor:ui.c.line}}>{children}</Animated.View>
 }
 export function Press({onPress,children,label}:{onPress:()=>void;children:ReactNode;label:string}){
  const s=useSharedValue(1);const st=useAnimatedStyle(()=>({transform:[{scale:s.value}]}));
  return <Pressable accessibilityLabel={label} onPress={onPress} onPressIn={()=>{s.value=withSpring(.96)}} onPressOut={()=>{s.value=withSpring(1)}}><Animated.View style={st}>{children}</Animated.View></Pressable>
-}
-export function useCount(to:number){
- const [v,setV]=useState(to);const from=useRef(0);
- useEffect(()=>{let id=0;const a=from.current,t0=Date.now();
-  const tick=()=>{const p=Math.min(1,(Date.now()-t0)/600),n=a+(to-a)*(1-(1-p)**3);from.current=n;setV(n);if(p<1)id=requestAnimationFrame(tick)};
-  tick();return()=>cancelAnimationFrame(id)},[to]);
- return v;
 }
 const SYM:Record<string,[string,string]>={IQD:['د.ع','IQD'],USD:['$','$'],EUR:['€','€'],GBP:['£','£'],SAR:['ر.س','SAR'],AED:['د.إ','AED'],TRY:['₺','₺'],JOD:['د.أ','JOD'],KWD:['د.ك','KWD']};
 export const symbol=(cur:string)=>SYM[cur]?.[useStore.getState().lang==='ar'?0:1]??cur;

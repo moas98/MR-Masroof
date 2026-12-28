@@ -25,4 +25,4 @@ Invoke-WebRequest -Method Get https://privacy.mohammedalsaigh.dev/ |
   Select-Object StatusCode, Headers
 ```
 
-The root and `/privacy-policy` paths support `GET` and `HEAD`; other paths return `404`, and other methods return `405`. No database or migration is required.
+The root and `/privacy-policy` paths support `GET` and `HEAD`; other paths return `404`, and other methods return `405`. The Postman 2.1 collection in `postman/MR-Masroof-Privacy-Policy.postman_collection.json` checks those responses and the published policy content. No database or migration is required.

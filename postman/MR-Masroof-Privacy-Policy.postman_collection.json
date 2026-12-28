@@ -1,0 +1,137 @@
+{
+  "info": {
+    "_postman_id": "c22d8693-1dbe-4e8d-a6aa-ae6b148e7e99",
+    "name": "MR Masroof Privacy Policy",
+    "description": "Smoke tests for the public bilingual privacy-policy Worker. The page is public and does not require bearer authentication.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://privacy.mohammedalsaigh.dev"
+    },
+    {
+      "key": "bearerToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET policy page",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Serves HTML with UTF-8', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('text/html'); pm.expect(pm.response.headers.get('Content-Type')).to.include('utf-8'); });",
+              "pm.test('Contains Arabic and English policy headings', function () { pm.expect(pm.response.text()).to.include('سياسة الخصوصية'); pm.expect(pm.response.text()).to.include('Privacy Policy'); });",
+              "pm.test('Contains the published support contact', function () { pm.expect(pm.response.text()).to.include('www.mmmmm1998@gmail.com'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "HEAD policy alias",
+      "request": {
+        "method": "HEAD",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/privacy-policy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "privacy-policy"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HEAD returns HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('HEAD has no response body', function () { pm.expect(pm.response.text()).to.eql(''); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET unknown path",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/not-found",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "not-found"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unknown path returns HTTP 404', function () { pm.response.to.have.status(404); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST policy page",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Unsupported method returns HTTP 405', function () { pm.response.to.have.status(405); });",
+              "pm.test('Allow header lists supported methods', function () { pm.expect(pm.response.headers.get('Allow')).to.eql('GET, HEAD'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
