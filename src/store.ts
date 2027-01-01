@@ -10,4 +10,4 @@ rates:{USD:1,IQD:1310,EUR:.92,GBP:.79,SAR:3.75,AED:3.6725,TRY:35,JOD:.709,KWD:.3
 {name:'mr-masroof',storage:createJSONStorage(()=>AsyncStorage)}));
 export const convert=(n:number,from:string,to:string,r:Record<string,number>)=>n/r[from]*r[to];
 // Uses the rate saved at the time of purchase
-export const value=(x:Tx,base:string,r:Record<string,number>)=>x.usd!=null?x.usd*r[base]:convert(x.amount,x.cur,base,r);
+export const value=(x:Tx,base:string,r:Record<string,number>)=>x.cur===base?x.amount:x.usd!=null?x.usd*r[base]:convert(x.amount,x.cur,base,r);
